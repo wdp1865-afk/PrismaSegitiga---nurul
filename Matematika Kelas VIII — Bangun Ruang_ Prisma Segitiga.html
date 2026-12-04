@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematika Kelas VIII — Bangun Ruang: Prisma Segitiga</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .page-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .math-formula {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Matematika Kelas VIII</h1>
+          <p class="text-xs text-slate-500">Bangun Ruang • Prisma Segitiga</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-student-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span id="header-student-text">Siswa</span>
+        </div>
+        <button type="button" id="header-score-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Skor: <span id="header-score-val">0</span>/100</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Page Stepper -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5">
+      <nav aria-label="Navigasi Halaman" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-page="1" class="nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">1</span>
+          <span class="truncate">Identitas</span>
+        </button>
+        <button type="button" data-page="2" class="nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">2</span>
+          <span class="truncate">Materi</span>
+        </button>
+        <button type="button" data-page="3" class="nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">3</span>
+          <span class="truncate">Contoh Soal</span>
+        </button>
+        <button type="button" data-page="4" class="nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">4</span>
+          <span class="truncate">Latihan (7)</span>
+        </button>
+        <button type="button" data-page="5" class="nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">5</span>
+          <span class="truncate">AI DeepSeek</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- HALAMAN 1: NAMA SERTA KELAS -->
+    <section id="page-1" class="page-panel">
+      <div class="grid md:grid-cols-5 gap-6 items-stretch">
+        <div class="md:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Halaman 1 • Identitas Siswa
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+              Selamat Datang di Kelas Bangun Ruang!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mb-6">
+              Materi Utama: <strong class="text-slate-800">Bangun Ruang</strong> — Sub Bab: <strong class="text-indigo-700">Prisma Segitiga</strong> (Matematika SMP Kelas VIII). Silakan isi nama dan kelasmu terlebih dahulu sebelum memulai belajar.
+            </p>
+
+            <form id="identity-form" class="space-y-4" novalidate>
+              <div>
+                <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                <input id="input-nama" type="text" placeholder="Contoh: Aulia Rahman" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+              </div>
+
+              <div>
+                <label for="input-kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas</label>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <button type="button" class="kelas-chip px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition" data-kelas="VIII-A">VIII-A</button>
+                  <button type="button" class="kelas-chip px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition" data-kelas="VIII-B">VIII-B</button>
+                  <button type="button" class="kelas-chip px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition" data-kelas="VIII-C">VIII-C</button>
+                  <button type="button" class="kelas-chip px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition" data-kelas="VIII-D">VIII-D</button>
+                  <button type="button" class="kelas-chip px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition" data-kelas="VIII-E">VIII-E</button>
+                </div>
+                <input id="input-kelas" type="text" placeholder="Atau ketik kelasmu, misal: VIII-F" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+              </div>
+
+              <div id="identity-error" class="hidden items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span id="identity-error-text">Mohon isi nama dan kelas terlebih dahulu.</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm transition">
+                  <span>Simpan &amp; Mulai Belajar</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <span id="identity-saved-msg" class="hidden text-xs font-semibold text-emerald-600 items-center gap-1">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Data tersimpan!
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Visual & Roadmap Card -->
+        <div class="md:col-span-2 bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl text-white p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="bg-white/10 rounded-xl p-4 mb-5 flex items-center justify-center">
+              <svg viewBox="0 0 220 150" class="w-full max-w-[200px] h-auto" aria-label="Ilustrasi Prisma Segitiga">
+                <!-- Back edges -->
+                <line x1="75" y1="25" x2="175" y2="45" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+                <line x1="175" y1="45" x2="145" y2="115" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+                <line x1="175" y1="45" x2="195" y2="105" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+                <!-- Top/side face -->
+                <polygon points="75,25 175,45 195,105 95,120" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="2" stroke-linejoin="round" />
+                <!-- Front triangle -->
+                <polygon points="30,110 75,25 95,120" fill="rgba(255,255,255,0.28)" stroke="white" stroke-width="2.5" stroke-linejoin="round" />
+                <!-- Bottom edge -->
+                <line x1="30" y1="110" x2="145" y2="115" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <line x1="95" y1="120" x2="195" y2="105" stroke="white" stroke-width="2.5" />
+                <!-- Vertices -->
+                <circle cx="30" cy="110" r="4" fill="#fde047" />
+                <circle cx="75" cy="25" r="4" fill="#fde047" />
+                <circle cx="95" cy="120" r="4" fill="#fde047" />
+                <circle cx="175" cy="45" r="3.5" fill="#fde047" opacity="0.8" />
+                <circle cx="195" cy="105" r="4" fill="#fde047" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold mb-3">Alur Pembelajaran (5 Halaman)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-indigo-100">
+              <li class="flex items-start gap-2"><span class="font-bold text-amber-300">Hal. 1</span> Mengisi nama &amp; kelas</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-amber-300">Hal. 2</span> Materi Bangun Ruang &amp; Prisma Segitiga</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-amber-300">Hal. 3</span> 2 Contoh Soal &amp; Pembahasan Lengkap</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-amber-300">Hal. 4</span> 7 Latihan Soal (Poin 14, 28, ..., 100)</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-amber-300">Hal. 5</span> Tanya AI / DeepSeek Math Tutor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: PENJELASAN MATERI BANGUN RUANG & PRISMA SEGITIGA -->
+    <section id="page-2" class="page-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i> Halaman 2 • Materi Pembelajaran
+        </span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-4">1. Mengenal Bangun Ruang</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+          <strong>Bangun ruang</strong> adalah bangun matematika tiga dimensi (3D) yang memiliki panjang, lebar, dan tinggi sehingga membentuk ruang atau <strong>volume (isi)</strong>. Setiap bangun ruang dibatasi oleh himpunan titik-titik pada permukaannya yang membentuk <strong>sisi</strong>, <strong>rusuk</strong>, dan <strong>titik sudut</strong>.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="box" class="w-4 h-4 text-indigo-600"></i> Bangun Ruang Sisi Datar
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Semua sisinya berbentuk bidang datar (poligon), seperti <strong>Kubus, Balok, Prisma, dan Limas</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="circle-dot" class="w-4 h-4 text-violet-600"></i> Bangun Ruang Sisi Lengkung
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Memiliki minimal satu sisi berbentuk lengkungan, seperti <strong>Tabung, Kerucut, dan Bola</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prisma Segitiga Section -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-2">2. Prisma Segitiga</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <strong>Prisma segitiga</strong> adalah bangun ruang sisi datar yang memiliki <strong>alas dan tutup berbentuk segitiga yang kongruen (sama bentuk dan ukuran) serta sejajar</strong>, dan dihubungkan oleh sisi-sisi tegak berbentuk persegi panjang (pada prisma tegak).
+          </p>
+        </div>
+
+        <!-- Unsur-unsur -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-700">5</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">Sisi</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2 segitiga + 3 persegi panjang</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700">9</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">Rusuk</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">3 alas + 3 tutup + 3 tegak</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-700">6</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">Titik Sudut</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">3 di alas + 3 di tutup</div>
+          </div>
+        </div>
+
+        <!-- Rumus Utama -->
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Luas Alas Segitiga</div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 math-formula">L<sub>alas</sub> = ½ × a × t<sub>Δ</sub></div>
+            <p class="text-xs text-slate-500 mt-1">a = alas segitiga, t<sub>Δ</sub> = tinggi segitiga</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">Volume Prisma</div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 math-formula">V = L<sub>alas</sub> × T<sub>p</sub></div>
+            <p class="text-xs text-slate-500 mt-1">T<sub>p</sub> = tinggi prisma (jarak alas ke tutup)</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-1">Luas Permukaan</div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 math-formula">L<sub>p</sub> = (2 × L<sub>alas</sub>) + (K<sub>alas</sub> × T<sub>p</sub>)</div>
+            <p class="text-xs text-slate-500 mt-1">K<sub>alas</sub> = jumlah ketiga sisi segitiga</p>
+          </div>
+        </div>
+
+        <!-- Simulasi Interaktif Prisma Segitiga -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Eksplorasi Interaktif Prisma Segitiga Siku-Siku</h3>
+              <p class="text-xs text-slate-600">Geser ukuran di bawah untuk melihat perubahan volume dan luas permukaan secara langsung.</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs font-semibold">
+              <button type="button" id="btn-view-3d" class="px-3 py-1 rounded-md bg-indigo-600 text-white transition">Bentuk 3D</button>
+              <button type="button" id="btn-view-net" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Jaring-jaring</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 items-center">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-center min-h-[220px]">
+              <svg id="interactive-prism-svg" viewBox="0 0 320 210" class="w-full max-w-[300px] h-auto"></svg>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Alas Segitiga (a)</span>
+                  <span id="sim-a-val" class="text-indigo-700 font-bold">6 cm</span>
+                </div>
+                <input id="sim-a" type="range" min="3" max="15" value="6" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Tinggi Segitiga (t<sub>Δ</sub>)</span>
+                  <span id="sim-t-val" class="text-indigo-700 font-bold">8 cm</span>
+                </div>
+                <input id="sim-t" type="range" min="3" max="15" value="8" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Tinggi Prisma (T<sub>p</sub>)</span>
+                  <span id="sim-tp-val" class="text-indigo-700 font-bold">12 cm</span>
+                </div>
+                <input id="sim-tp" type="range" min="4" max="25" value="12" class="w-full accent-indigo-600" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="bg-white rounded-lg border border-slate-200 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500">Luas Alas</div>
+                  <div id="sim-luas-alas" class="text-sm font-extrabold text-indigo-700">24 cm²</div>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-200 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500">Volume</div>
+                  <div id="sim-volume" class="text-sm font-extrabold text-emerald-700">288 cm³</div>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-200 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500">Luas Permukaan</div>
+                  <div id="sim-lp" class="text-sm font-extrabold text-violet-700">336 cm²</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto="1" class="goto-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Hal. 1: Identitas
+        </button>
+        <button type="button" data-goto="3" class="goto-btn inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Hal. 3: Contoh Soal <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: CONTOH SOAL (2 CONTOH SAJA) -->
+    <section id="page-3" class="page-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Halaman 3 • Contoh Soal (2 Contoh)
+        </span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Contoh Soal &amp; Pembahasan</h2>
+        <p class="text-sm text-slate-600">Pelajari dua contoh soal berikut untuk memahami cara menghitung volume dan luas permukaan prisma segitiga.</p>
+      </div>
+
+      <!-- Contoh 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Contoh Soal 1</span>
+          <span class="text-xs font-semibold text-slate-500">Menghitung Volume Prisma Segitiga</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <p class="text-sm sm:text-base font-medium text-slate-800">
+              Sebuah prisma segitiga memiliki alas berbentuk segitiga siku-siku dengan panjang alas <strong>6 cm</strong> dan tinggi segitiga <strong>8 cm</strong>. Jika tinggi prisma tersebut adalah <strong>15 cm</strong>, berapakah volume prisma tersebut?
+            </p>
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2 text-sm text-slate-700">
+              <div class="font-bold text-slate-900">Penyelesaian:</div>
+              <div>• Diketahui: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">a = 6 cm</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">t<sub>Δ</sub> = 8 cm</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">T<sub>p</sub> = 15 cm</code></div>
+              <div>• Langkah 1 — Hitung Luas Alas: <span class="font-semibold">L<sub>alas</sub> = ½ × 6 × 8 = 24 cm²</span></div>
+              <div>• Langkah 2 — Hitung Volume: <span class="font-semibold">V = L<sub>alas</sub> × T<sub>p</sub> = 24 × 15 = <span class="text-emerald-700 font-bold">360 cm³</span></span></div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 flex justify-center">
+            <svg viewBox="0 0 200 150" class="w-full max-w-[180px]" aria-label="Diagram Contoh 1">
+              <polygon points="35,115 35,45 105,115" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+              <polygon points="35,45 115,20 185,90 105,115" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <line x1="115" y1="20" x2="115" y2="90" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="35" y1="115" x2="115" y2="90" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="115" y1="90" x2="185" y2="90" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="15" y="83" font-size="11" font-weight="700" fill="#065f46">8 cm</text>
+              <text x="58" y="132" font-size="11" font-weight="700" fill="#065f46">6 cm</text>
+              <text x="148" y="114" font-size="11" font-weight="700" fill="#065f46">15 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-800 text-xs font-bold">Contoh Soal 2</span>
+          <span class="text-xs font-semibold text-slate-500">Menghitung Luas Permukaan Prisma Segitiga</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <p class="text-sm sm:text-base font-medium text-slate-800">
+              Diketahui sebuah prisma tegak segitiga siku-siku dengan panjang sisi-sisi alasnya <strong>3 cm</strong>, <strong>4 cm</strong>, dan <strong>5 cm</strong>. Jika tinggi prisma tersebut <strong>10 cm</strong>, tentukan luas permukaan prisma!
+            </p>
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2 text-sm text-slate-700">
+              <div class="font-bold text-slate-900">Penyelesaian:</div>
+              <div>• Diketahui: Sisi siku-siku <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">a = 3 cm, t<sub>Δ</sub> = 4 cm</code>, sisi miring <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">5 cm</code>, <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">T<sub>p</sub> = 10 cm</code></div>
+              <div>• Langkah 1 — Hitung Luas Alas: <span class="font-semibold">L<sub>alas</sub> = ½ × 3 × 4 = 6 cm²</span></div>
+              <div>• Langkah 2 — Hitung Keliling Alas: <span class="font-semibold">K<sub>alas</sub> = 3 + 4 + 5 = 12 cm</span></div>
+              <div>• Langkah 3 — Hitung Luas Permukaan: <span class="font-semibold">L<sub>p</sub> = (2 × 6) + (12 × 10) = 12 + 120 = <span class="text-violet-700 font-bold">132 cm²</span></span></div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 flex justify-center">
+            <svg viewBox="0 0 200 150" class="w-full max-w-[180px]" aria-label="Diagram Contoh 2">
+              <polygon points="35,115 35,55 95,115" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+              <polygon points="35,55 120,25 180,85 95,115" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+              <line x1="120" y1="25" x2="120" y2="85" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="35" y1="115" x2="120" y2="85" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" />
+              <line x1="120" y1="85" x2="180" y2="85" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="12" y="88" font-size="11" font-weight="700" fill="#5b21b6">4 cm</text>
+              <text x="54" y="132" font-size="11" font-weight="700" fill="#5b21b6">3 cm</text>
+              <text x="68" y="82" font-size="11" font-weight="700" fill="#5b21b6">5 cm</text>
+              <text x="145" y="110" font-size="11" font-weight="700" fill="#5b21b6">10 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto="2" class="goto-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Hal. 2: Materi
+        </button>
+        <button type="button" data-goto="4" class="goto-btn inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Hal. 4: Latihan Soal <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: 7 LATIHAN SOAL (POIN 14, 28, ..., 100) -->
+    <section id="page-4" class="page-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-2">
+              <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Halaman 4 • 7 Latihan Soal
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Latihan Soal Prisma Segitiga</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Kerjakan 7 soal berikut. Setiap jawaban benar bernilai <strong>14 poin</strong> (14, 28, 42, 56, 70, 84), dan jika <strong>semua benar total poin = 100</strong>!
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-center">
+              <div class="text-[11px] font-semibold text-amber-700 uppercase">Total Poin</div>
+              <div class="text-2xl font-extrabold text-amber-800"><span id="quiz-score-display">0</span> / 100</div>
+            </div>
+            <button type="button" id="btn-reset-quiz" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-500 mb-1">
+            <span>Progres: <span id="quiz-answered-count">0</span>/7 soal dijawab (<span id="quiz-correct-count">0</span> benar)</span>
+            <span>Skala Poin: 14 → 28 → 42 → 56 → 70 → 84 → 100</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result Banner -->
+      <div id="quiz-summary-banner" class="hidden rounded-2xl border p-5 sm:p-6"></div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" class="space-y-4"></div>
+
+      <div class="flex justify-between">
+        <button type="button" data-goto="3" class="goto-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Hal. 3: Contoh Soal
+        </button>
+        <button type="button" data-goto="5" class="goto-btn inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Hal. 5: Tanya AI DeepSeek <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: AI / DEEPSEEK AGAR SISWA BISA BERTANYA LEBIH MUDAH -->
+    <section id="page-5" class="page-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[620px] sm:h-[650px]">
+        <!-- AI Header -->
+        <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5 text-blue-300"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-bold">DeepSeek Math Tutor</h2>
+                <span id="ai-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Siap Offline</span>
+              </div>
+              <p class="text-xs text-slate-300">Tanya rumus, langkah pengerjaan, atau hitung otomatis soal prisma segitiga</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-toggle-api-settings" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i> API DeepSeek
+            </button>
+            <button type="button" id="btn-clear-chat" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+              Reset Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional DeepSeek API Settings Drawer -->
+        <div id="api-settings-panel" class="hidden bg-slate-50 border-b border-slate-200 px-5 py-3 text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-slate-600">
+              <strong>Opsional:</strong> Asisten sudah langsung bisa menjawab tanpa API Key. Jika kamu punya DeepSeek API Key, masukkan di sini untuk mode online (<code class="bg-white px-1 rounded border">deepseek-chat</code>).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="input-deepseek-key" type="password" placeholder="sk-... (Opsional)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" id="btn-save-api-key" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Simpan Key</button>
+            <button type="button" id="btn-clear-api-key" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-100 transition">Pakai Mode Offline</button>
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+          <span class="text-[11px] font-semibold text-slate-500 shrink-0">Coba tanya:</span>
+          <button type="button" class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+            Apa rumus volume prisma segitiga?
+          </button>
+          <button type="button" class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+            Hitung volume alas 10 cm tinggi segitiga 8 cm tinggi prisma 15 cm
+          </button>
+          <button type="button" class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+            Berapa jumlah sisi, rusuk, dan titik sudut prisma segitiga?
+          </button>
+          <button type="button" class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+            Hitung luas permukaan sisi 6, 8, 10 cm tinggi prisma 12 cm
+          </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 chat-scroll bg-white"></div>
+
+        <!-- Chat Input -->
+        <form id="chat-form" class="p-3 sm:p-4 border-t border-slate-200 bg-slate-50 flex items-center gap-2">
+          <input id="chat-input" type="text" placeholder="Ketik pertanyaanmu tentang bangun ruang atau prisma segitiga..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition inline-flex items-center gap-1.5 shrink-0">
+            <span>Kirim</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="flex justify-start">
+        <button type="button" data-goto="4" class="goto-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Hal. 4: Latihan Soal
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const SCORE_TABLE = [0, 14, 28, 42, 56, 70, 84, 100];
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          question: "Banyaknya sisi, rusuk, dan titik sudut pada bangun ruang prisma segitiga berturut-turut adalah...",
+          options: [
+            "5 sisi, 9 rusuk, dan 6 titik sudut",
+            "6 sisi, 12 rusuk, dan 8 titik sudut",
+            "4 sisi, 6 rusuk, dan 4 titik sudut",
+            "5 sisi, 8 rusuk, dan 5 titik sudut"
+          ],
+          correctIndex: 0,
+          explanation: "Prisma segitiga memiliki 2 sisi segitiga (alas & tutup) + 3 sisi tegak = 5 sisi, 9 rusuk, dan 6 titik sudut."
+        },
+        {
+          id: 2,
+          question: "Sebuah prisma segitiga memiliki alas segitiga dengan panjang alas 8 cm dan tinggi segitiga 5 cm. Jika tinggi prisma 12 cm, berapakah volumenya?",
+          options: [
+            "120 cm³",
+            "240 cm³",
+            "480 cm³",
+            "360 cm³"
+          ],
+          correctIndex: 1,
+          explanation: "Luas alas = ½ × 8 × 5 = 20 cm². Volume = Luas alas × Tinggi prisma = 20 × 12 = 240 cm³."
+        },
+        {
+          id: 3,
+          question: "Diketahui prisma segitiga siku-siku dengan panjang alas 10 cm, tinggi segitiga 6 cm, dan tinggi prisma 20 cm. Volume prisma tersebut adalah...",
+          options: [
+            "300 cm³",
+            "450 cm³",
+            "600 cm³",
+            "1.200 cm³"
+          ],
+          correctIndex: 2,
+          explanation: "Luas alas = ½ × 10 × 6 = 30 cm². Volume = 30 × 20 = 600 cm³."
+        },
+        {
+          id: 4,
+          question: "Volume sebuah prisma segitiga adalah 420 cm³. Jika luas alas segitiganya adalah 35 cm², maka tinggi prisma tersebut adalah...",
+          options: [
+            "10 cm",
+            "12 cm",
+            "14 cm",
+            "15 cm"
+          ],
+          correctIndex: 1,
+          explanation: "Tinggi prisma = Volume ÷ Luas alas = 420 ÷ 35 = 12 cm."
+        },
+        {
+          id: 5,
+          question: "Sebuah prisma tegak segitiga memiliki alas berbentuk segitiga siku-siku dengan panjang sisi 3 cm, 4 cm, dan 5 cm. Jika tinggi prisma 8 cm, berapakah luas permukaannya?",
+          options: [
+            "96 cm²",
+            "102 cm²",
+            "108 cm²",
+            "120 cm²"
+          ],
+          correctIndex: 2,
+          explanation: "Luas alas = ½ × 3 × 4 = 6 cm². Keliling alas = 3 + 4 + 5 = 12 cm. Luas permukaan = (2 × 6) + (12 × 8) = 12 + 96 = 108 cm²."
+        },
+        {
+          id: 6,
+          question: "Alas sebuah prisma berbentuk segitiga siku-siku dengan sisi 6 cm, 8 cm, dan 10 cm. Jika tinggi prisma 10 cm, tentukan luas permukaan prisma!",
+          options: [
+            "240 cm²",
+            "264 cm²",
+            "288 cm²",
+            "300 cm²"
+          ],
+          correctIndex: 2,
+          explanation: "Luas alas = ½ × 6 × 8 = 24 cm². Keliling alas = 6 + 8 + 10 = 24 cm. Luas permukaan = (2 × 24) + (24 × 10) = 48 + 240 = 288 cm²."
+        },
+        {
+          id: 7,
+          question: "Sebuah wadah cokelat berbentuk prisma segitiga memiliki alas 20 cm, tinggi segitiga 15 cm, dan panjang (tinggi prisma) 40 cm. Volume wadah tersebut dalam satuan liter adalah... (1 liter = 1.000 cm³)",
+          options: [
+            "4 liter",
+            "6 liter",
+            "8 liter",
+            "12 liter"
+          ],
+          correctIndex: 1,
+          explanation: "Luas alas = ½ × 20 × 15 = 150 cm². Volume = 150 × 40 = 6.000 cm³ = 6.000 ÷ 1.000 = 6 liter."
+        }
+      ];
+
+      const state = {
+        currentPage: 1,
+        studentName: "",
+        studentClass: "",
+        simMode: "3d",
+        answers: {}, // { [qId]: selectedIndex }
+        deepseekKey: "",
+        chatHistory: []
+      };
+
+      // Load saved state safely
+      try {
+        const saved = localStorage.getItem("prisma_viii_state");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.studentName) state.studentName = parsed.studentName;
+          if (parsed.studentClass) state.studentClass = parsed.studentClass;
+          if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+          if (parsed.deepseekKey) state.deepseekKey = parsed.deepseekKey;
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem("prisma_viii_state", JSON.stringify({
+            studentName: state.studentName,
+            studentClass: state.studentClass,
+            answers: state.answers,
+            deepseekKey: state.deepseekKey
+          }));
+        } catch (e) {}
+      }
+
+      // Page Navigation
+      function goToPage(pageNum) {
+        state.currentPage = pageNum;
+        for (let i = 1; i <= 5; i++) {
+          const sec = document.getElementById(`page-${i}`);
+          if (sec) sec.classList.toggle("hidden", i !== pageNum);
+        }
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          const p = Number(btn.dataset.page);
+          const badge = btn.querySelector("span:first-child");
+          if (p === pageNum) {
+            btn.className = "nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-sm";
+            if (badge) badge.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-white text-indigo-700";
+          } else {
+            btn.className = "nav-tab flex-1 min-w-[96px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+            if (badge) badge.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-slate-200 text-slate-700";
+          }
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => goToPage(Number(btn.dataset.page)));
+      });
+      document.querySelectorAll(".goto-btn").forEach((btn) => {
+        btn.addEventListener("click", () => goToPage(Number(btn.dataset.goto)));
+      });
+      document.getElementById("header-score-btn").addEventListener("click", () => goToPage(4));
+
+      // Header Student Badge
+      function updateHeaderStudent() {
+        const badge = document.getElementById("header-student-badge");
+        const text = document.getElementById("header-student-text");
+        if (state.studentName && state.studentClass) {
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
+          text.textContent = `${state.studentName} • ${state.studentClass}`;
+        } else {
+          badge.classList.add("hidden");
+          badge.classList.remove("flex");
+        }
+      }
+
+      // Page 1: Identity Form
+      const inputNama = document.getElementById("input-nama");
+      const inputKelas = document.getElementById("input-kelas");
+      inputNama.value = state.studentName;
+      inputKelas.value = state.studentClass;
+
+      document.querySelectorAll(".kelas-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          inputKelas.value = chip.dataset.kelas;
+        });
+      });
+
+      document.getElementById("identity-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nama = inputNama.value.trim();
+        const kelas = inputKelas.value.trim();
+        const errBox = document.getElementById("identity-error");
+        const errText = document.getElementById("identity-error-text");
+        const savedMsg = document.getElementById("identity-saved-msg");
+
+        if (!nama || !kelas) {
+          errText.textContent = "Nama lengkap dan kelas wajib diisi sebelum melanjutkan.";
+          errBox.classList.remove("hidden");
+          errBox.classList.add("flex");
+          return;
+        }
+        errBox.classList.add("hidden");
+        errBox.classList.remove("flex");
+
+        state.studentName = nama;
+        state.studentClass = kelas;
+        saveState();
+        updateHeaderStudent();
+
+        savedMsg.classList.remove("hidden");
+        savedMsg.classList.add("inline-flex");
+        setTimeout(() => goToPage(2), 350);
+      });
+
+      // Page 2: Interactive Prism Simulator
+      const simA = document.getElementById("sim-a");
+      const simT = document.getElementById("sim-t");
+      const simTp = document.getElementById("sim-tp");
+      const btn3d = document.getElementById("btn-view-3d");
+      const btnNet = document.getElementById("btn-view-net");
+
+      function renderSimulator() {
+        const a = Number(simA.value);
+        const t = Number(simT.value);
+        const tp = Number(simTp.value);
+        const c = Math.sqrt(a * a + t * t);
+        const luasAlas = 0.5 * a * t;
+        const keliling = a + t + c;
+        const volume = luasAlas * tp;
+        const lp = 2 * luasAlas + keliling * tp;
+
+        document.getElementById("sim-a-val").textContent = `${a} cm`;
+        document.getElementById("sim-t-val").textContent = `${t} cm`;
+        document.getElementById("sim-tp-val").textContent = `${tp} cm`;
+        document.getElementById("sim-luas-alas").textContent = `${Number.isInteger(luasAlas) ? luasAlas : luasAlas.toFixed(1)} cm²`;
+        document.getElementById("sim-volume").textContent = `${Number.isInteger(volume) ? volume : volume.toFixed(1)} cm³`;
+        document.getElementById("sim-lp").textContent = `${lp.toFixed(1)} cm²`;
+
+        const svg = document.getElementById("interactive-prism-svg");
+        if (state.simMode === "3d") {
+          const w = Math.min(95, 35 + a * 4);
+          const h = Math.min(85, 30 + t * 3.5);
+          const depthX = Math.min(90, 25 + tp * 2.5);
+          const depthY = depthX * 0.45;
+          const x0 = 55;
+          const y0 = 165;
+
+          const pA = [x0, y0];
+          const pB = [x0 + w, y0];
+          const pC = [x0, y0 - h];
+          const pA2 = [x0 + depthX, y0 - depthY];
+          const pB2 = [x0 + w + depthX, y0 - depthY];
+          const pC2 = [x0 + depthX, y0 - h - depthY];
+
+          svg.innerHTML = `
+            <line x1="${pA[0]}" y1="${pA[1]}" x2="${pA2[0]}" y2="${pA2[1]}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="${pA2[0]}" y1="${pA2[1]}" x2="${pB2[0]}" y2="${pB2[1]}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="${pA2[0]}" y1="${pA2[1]}" x2="${pC2[0]}" y2="${pC2[1]}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="${pC.join(',')} ${pC2.join(',')} ${pB2.join(',')} ${pB.join(',')}" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="${pA.join(',')} ${pB.join(',')} ${pC.join(',')}" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="${x0 - 34}" y="${y0 - h / 2}" font-size="11" font-weight="700" fill="#312e81">t=${t}</text>
+            <text x="${x0 + w / 2 - 12}" y="${y0 + 18}" font-size="11" font-weight="700" fill="#312e81">a=${a}</text>
+            <text x="${pB[0] + depthX / 2 + 6}" y="${pB[1] - depthY / 2 + 12}" font-size="11" font-weight="700" fill="#059669">Tp=${tp}</text>
+          `;
+        } else {
+          // Jaring-jaring (Net)
+          svg.innerHTML = `
+            <rect x="65" y="65" width="50" height="80" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="115" y="65" width="60" height="80" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="175" y="65" width="70" height="80" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <polygon points="115,65 175,65 115,20" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="115,145 175,145 115,190" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/>
+            <text x="145" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Sisi Tegak</text>
+            <text x="135" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Tutup</text>
+            <text x="135" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Alas</text>
+          `;
+        }
+      }
+
+      [simA, simT, simTp].forEach((el) => el.addEventListener("input", renderSimulator));
+      btn3d.addEventListener("click", () => {
+        state.simMode = "3d";
+        btn3d.className = "px-3 py-1 rounded-md bg-indigo-600 text-white transition";
+        btnNet.className = "px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+        renderSimulator();
+      });
+      btnNet.addEventListener("click", () => {
+        state.simMode = "net";
+        btnNet.className = "px-3 py-1 rounded-md bg-indigo-600 text-white transition";
+        btn3d.className = "px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+        renderSimulator();
+      });
+
+      // Page 4: 7 Practice Questions
+      function calculateQuizStats() {
+        let answered = 0;
+        let correct = 0;
+        QUESTIONS.forEach((q) => {
+          if (state.answers[q.id] !== undefined) {
+            answered++;
+            if (state.answers[q.id] === q.correctIndex) correct++;
+          }
+        });
+        const score = SCORE_TABLE[correct] || 0;
+        return { answered, correct, score };
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quiz-container");
+        const { answered, correct, score } = calculateQuizStats();
+
+        document.getElementById("header-score-val").textContent = score;
+        document.getElementById("quiz-score-display").textContent = score;
+        document.getElementById("quiz-answered-count").textContent = answered;
+        document.getElementById("quiz-correct-count").textContent = correct;
+        document.getElementById("quiz-progress-bar").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+        const summaryBanner = document.getElementById("quiz-summary-banner");
+        if (answered === QUESTIONS.length) {
+          summaryBanner.classList.remove("hidden");
+          const sName = state.studentName ? `${state.studentName} (${state.studentClass})` : "Siswa";
+          if (score === 100) {
+            summaryBanner.className = "rounded-2xl border border-emerald-300 bg-emerald-50 p-5 sm:p-6 text-emerald-900";
+            summaryBanner.innerHTML = `<div class="font-extrabold text-lg mb-1">Luar Biasa, ${sName}! Skor Sempurna 100/100!</div><p class="text-sm">Semua 7 soal latihan berhasil kamu jawab dengan benar.</p>`;
+          } else {
+            summaryBanner.className = "rounded-2xl border border-indigo-200 bg-indigo-50 p-5 sm:p-6 text-indigo-900";
+            summaryBanner.innerHTML = `<div class="font-extrabold text-lg mb-1">Latihan Selesai, ${sName}! Skor Akhir: ${score}/100</div><p class="text-sm">Kamu menjawab benar ${correct} dari 7 soal. Jika masih ada yang bingung, kamu bisa bertanya ke AI DeepSeek di Halaman 5 atau klik Ulangi.</p>`;
+          }
+        } else {
+          summaryBanner.classList.add("hidden");
+        }
+
+        container.innerHTML = QUESTIONS.map((q) => {
+          const chosen = state.answers[q.id];
+          const isAnswered = chosen !== undefined;
+          const isCorrect = isAnswered && chosen === q.correctIndex;
+
+          const optionsHtml = q.options.map((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            let cls = "border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+            if (isAnswered) {
+              if (idx === q.correctIndex) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+              } else if (idx === chosen && idx !== q.correctIndex) {
+                cls = "border-rose-400 bg-rose-50 text-rose-900";
+              } else {
+                cls = "border-slate-200 bg-slate-50 text-slate-400";
+              }
+            }
+            return `
+              <button type="button" data-qid="${q.id}" data-opt="${idx}" ${isAnswered ? "disabled" : ""} class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-center gap-3 ${cls}">
+                <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">${letter}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("");
+
+          const feedbackHtml = isAnswered ? `
+            <div class="mt-4 p-3.5 rounded-xl text-xs sm:text-sm ${isCorrect ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"}">
+              <div class="font-bold mb-1">${isCorrect ? "✓ Jawaban Benar!" : "✗ Jawaban Kurang Tepat"}</div>
+              <div>${q.explanation}</div>
+            </div>
+          ` : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">Soal ${q.id}</span>
+                ${isAnswered ? `<span class="text-xs font-bold ${isCorrect ? "text-emerald-600" : "text-rose-600"}">${isCorrect ? "+14 Poin" : "+0 Poin"}</span>` : `<span class="text-xs text-slate-400">Pilih 1 jawaban</span>`}
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 mb-4">${q.question}</p>
+              <div class="grid sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${feedbackHtml}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = Number(btn.dataset.qid);
+            const optIdx = Number(btn.dataset.opt);
+            if (state.answers[qid] !== undefined) return;
+            state.answers[qid] = optIdx;
+            saveState();
+            renderQuiz();
+
+            const stats = calculateQuizStats();
+            if (stats.answered === QUESTIONS.length && stats.score === 100 && typeof confetti === "function") {
+              confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+            }
+          });
+        });
+      }
+
+      document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+        state.answers = {};
+        saveState();
+        renderQuiz();
+      });
+
+      // Page 5: AI / DeepSeek Math Tutor
+      const chatMessagesEl = document.getElementById("chat-messages");
+      const chatInput = document.getElementById("chat-input");
+      const apiPanel = document.getElementById("api-settings-panel");
+      const inputApiKey = document.getElementById("input-deepseek-key");
+      const aiModeBadge = document.getElementById("ai-mode-badge");
+
+      if (state.deepseekKey) {
+        inputApiKey.value = state.deepseekKey;
+        aiModeBadge.textContent = "DeepSeek Online";
+      }
+
+      document.getElementById("btn-toggle-api-settings").addEventListener("click", () => {
+        apiPanel.classList.toggle("hidden");
+      });
+
+      document.getElementById("btn-save-api-key").addEventListener("click", () => {
+        const key = inputApiKey.value.trim();
+        state.deepseekKey = key;
+        saveState();
+        aiModeBadge.textContent = key ? "DeepSeek Online" : "Siap Offline";
+        apiPanel.classList.add("hidden");
+      });
+
+      document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+        state.deepseekKey = "";
+        inputApiKey.value = "";
+        saveState();
+        aiModeBadge.textContent = "Siap Offline";
+        apiPanel.classList.add("hidden");
+      });
+
+      function appendMessage(role, htmlContent, thinkingText) {
+        const wrapper = document.createElement("div");
+        wrapper.className = role === "user" ? "flex justify-end" : "flex justify-start";
+
+        if (role === "user") {
+          wrapper.innerHTML = `
+            <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-indigo-600 text-white px-4 py-2.5 text-sm shadow-sm">
+              ${htmlContent}
+            </div>
+          `;
+        } else {
+          const thinkBlock = thinkingText ? `
+            <details class="mb-2 rounded-lg bg-slate-100 border border-slate-200 px-3 py-2 text-xs text-slate-600">
+              <summary class="cursor-pointer font-semibold text-slate-700">Proses Berpikir DeepSeek</summary>
+              <p class="mt-1.5 leading-relaxed">${thinkingText}</p>
+            </details>
+          ` : "";
+          wrapper.innerHTML = `
+            <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-50 border border-slate-200 text-slate-800 px-4 py-3 text-sm shadow-sm space-y-1.5">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 mb-1">
+                <span>DeepSeek Math Tutor</span>
+              </div>
+              ${thinkBlock}
+              <div class="leading-relaxed space-y-1.5">${htmlContent}</div>
+            </div>
+          `;
+        }
+        chatMessagesEl.appendChild(wrapper);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function initChat() {
+        chatMessagesEl.innerHTML = "";
+        const sapaan = state.studentName ? `Halo <strong>${state.studentName}</strong>!` : "Halo!";
+        appendMessage(
+          "assistant",
+          `<p>${sapaan} Aku <strong>DeepSeek Math Tutor</strong>. Kamu bisa bertanya apa saja tentang materi <strong>Bangun Ruang &amp; Prisma Segitiga</strong>, atau kirimkan angka soal (misalnya alas, tinggi segitiga, dan tinggi prisma) agar aku hitungkan langkah demi langkah.</p>`,
+          "Memuat konteks materi Matematika Kelas VIII: Bangun Ruang & Prisma Segitiga."
+        );
+      }
+
+      // Smart Offline Indonesian Math Solver
+      function solveOffline(query) {
+        const q = query.toLowerCase();
+        const nums = (query.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => parseFloat(n.replace(",", ".")));
+
+        // 1. Luas permukaan with 3 triangle sides + height (4 numbers)
+        if ((q.includes("luas permukaan") || q.includes("permukaan")) && nums.length >= 4) {
+          const [s1, s2, s3, tp] = nums;
+          const sorted = [s1, s2, s3].sort((x, y) => x - y);
+          const luasAlas = 0.5 * sorted[0] * sorted[1];
+          const keliling = s1 + s2 + s3;
+          const lp = 2 * luasAlas + keliling * tp;
+          return {
+            thinking: `Terdeteksi 4 angka: sisi alas segitiga (${s1}, ${s2}, ${s3}) dan tinggi prisma (${tp}). Untuk segitiga siku-siku, alas & tinggi segitiga diambil dari dua sisi terpendek (${sorted[0]} dan ${sorted[1]}).`,
+            html: `
+              <p>Berikut langkah menghitung <strong>Luas Permukaan Prisma Segitiga</strong>:</p>
+              <p>1. <strong>Luas Alas:</strong> L<sub>alas</sub> = ½ × ${sorted[0]} × ${sorted[1]} = <strong>${luasAlas} cm²</strong></p>
+              <p>2. <strong>Keliling Alas:</strong> K<sub>alas</sub> = ${s1} + ${s2} + ${s3} = <strong>${keliling} cm</strong></p>
+              <p>3. <strong>Luas Permukaan:</strong> L<sub>p</sub> = (2 × ${luasAlas}) + (${keliling} × ${tp}) = ${2 * luasAlas} + ${keliling * tp} = <strong class="text-indigo-700">${lp} cm²</strong></p>
+            `
+          };
+        }
+
+        // 2. Volume calculation with 3 numbers (a, t_segitiga, t_prisma)
+        if ((q.includes("volume") || q.includes("hitung") || q.includes("alas")) && nums.length >= 3) {
+          const [a, tSeg, tp] = nums;
+          const luasAlas = 0.5 * a * tSeg;
+          const vol = luasAlas * tp;
+          return {
+            thinking: `Terdeteksi 3 angka untuk perhitungan volume: alas segitiga = ${a}, tinggi segitiga = ${tSeg}, tinggi prisma = ${tp}.`,
+            html: `
+              <p>Berikut langkah menghitung <strong>Volume Prisma Segitiga</strong>:</p>
+              <p>1. <strong>Luas Alas Segitiga:</strong> L<sub>alas</sub> = ½ × ${a} × ${tSeg} = <strong>${luasAlas} cm²</strong></p>
+              <p>2. <strong>Volume Prisma:</strong> V = L<sub>alas</sub> × T<sub>p</sub> = ${luasAlas} × ${tp} = <strong class="text-emerald-700">${vol} cm³</strong></p>
+            `
+          };
+        }
+
+        // 3. Unsur-unsur prisma segitiga
+        if (q.includes("sisi") || q.includes("rusuk") || q.includes("titik sudut") || q.includes("unsur")) {
+          return {
+            thinking: "Siswa menanyakan unsur-unsur pembentuk bangun ruang prisma segitiga.",
+            html: `
+              <p>Unsur-unsur <strong>Prisma Segitiga</strong>:</p>
+              <p>• <strong>5 Sisi:</strong> 2 sisi berbentuk segitiga (alas dan tutup) serta 3 sisi tegak berbentuk persegi panjang.</p>
+              <p>• <strong>9 Rusuk:</strong> 3 rusuk alas, 3 rusuk tutup, dan 3 rusuk tegak.</p>
+              <p>• <strong>6 Titik Sudut:</strong> 3 titik sudut pada alas dan 3 titik sudut pada tutup.</p>
+            `
+          };
+        }
+
+        // 4. Rumus volume / luas permukaan
+        if (q.includes("rumus") || q.includes("volume") || q.includes("luas")) {
+          return {
+            thinking: "Siswa menanyakan rumus dasar prisma segitiga.",
+            html: `
+              <p>Rumus utama <strong>Prisma Segitiga</strong>:</p>
+              <p>• <strong>Luas Alas Segitiga:</strong> L<sub>alas</sub> = ½ × a × t<sub>Δ</sub></p>
+              <p>• <strong>Volume Prisma:</strong> V = L<sub>alas</sub> × T<sub>p</sub> = (½ × a × t<sub>Δ</sub>) × T<sub>p</sub></p>
+              <p>• <strong>Luas Permukaan:</strong> L<sub>p</sub> = (2 × L<sub>alas</sub>) + (K<sub>alas</sub> × T<sub>p</sub>)</p>
+              <p class="text-xs text-slate-500">Tip: Kamu bisa mengetikkan angka langsung, misalnya: <em>"Hitung volume alas 8 cm tinggi segitiga 6 cm tinggi prisma 10 cm"</em>.</p>
+            `
+          };
+        }
+
+        // 5. Bangun ruang definition
+        if (q.includes("bangun ruang") || q.includes("pengertian") || q.includes("apa itu")) {
+          return {
+            thinking: "Siswa menanyakan konsep dasar bangun ruang atau prisma segitiga.",
+            html: `
+              <p><strong>Bangun ruang</strong> adalah bangun tiga dimensi (3D) yang memiliki volume/isi, sisi, rusuk, dan titik sudut. Contohnya kubus, balok, prisma, limas, tabung, kerucut, dan bola.</p>
+              <p>Sedangkan <strong>Prisma Segitiga</strong> adalah bangun ruang sisi datar yang alas dan tutupnya berupa segitiga yang sama bentuk &amp; ukurannya (kongruen) serta sejajar.</p>
+            `
+          };
+        }
+
+        // Fallback helpful response
+        return {
+          thinking: "Mencocokkan pertanyaan dengan materi Bangun Ruang & Prisma Segitiga Kelas VIII.",
+          html: `
+            <p>Pertanyaan yang bagus! Aku bisa membantumu memahami <strong>Prisma Segitiga</strong> dengan cepat. Coba tanyakan:</p>
+            <p>• <em>"Apa rumus volume dan luas permukaan prisma segitiga?"</em></p>
+            <p>• <em>"Berapa jumlah sisi, rusuk, dan titik sudut prisma segitiga?"</em></p>
+            <p>• Atau kirim angka soalmu, contoh: <em>"Hitung volume alas 10 cm tinggi segitiga 8 cm tinggi prisma 15 cm"</em>.</p>
+          `
+        };
+      }
+
+      async function handleSendMessage(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+        appendMessage("user", trimmed.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+        chatInput.value = "";
+
+        if (state.deepseekKey) {
+          try {
+            const resp = await fetch("https://api.deepseek.com/chat/completions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${state.deepseekKey}`
+              },
+              body: JSON.stringify({
+                model: "deepseek-chat",
+                messages: [
+                  {
+                    role: "system",
+                    content: "Kamu adalah guru matematika SMP Kelas VIII yang ramah. Jawab pertanyaan siswa tentang Bangun Ruang dan Prisma Segitiga dalam Bahasa Indonesia yang jelas, ringkas, dan langkah demi langkah."
+                  },
+                  { role: "user", content: trimmed }
+                ]
+              })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const reply = data?.choices?.[0]?.message?.content;
+              if (reply) {
+                appendMessage("assistant", `<p>${reply.replace(/\n/g, "<br>")}</p>`, "Dijawab langsung melalui DeepSeek API.");
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+
+        const offlineRes = solveOffline(trimmed);
+        appendMessage("assistant", offlineRes.html, offlineRes.thinking);
+      }
+
+      document.getElementById("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleSendMessage(chatInput.value);
+      });
+
+      document.querySelectorAll(".quick-prompt").forEach((btn) => {
+        btn.addEventListener("click", () => handleSendMessage(btn.textContent));
+      });
+
+      document.getElementById("btn-clear-chat").addEventListener("click", initChat);
+
+      // Initialize everything
+      updateHeaderStudent();
+      renderSimulator();
+      renderQuiz();
+      initChat();
+      goToPage(1);
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
